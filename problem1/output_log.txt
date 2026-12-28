@@ -1,0 +1,37 @@
+============================================================
+Q-learning on 2x2 GridWorld
+alpha=0.1, gamma=0.9, epsilon=1.0->0.1 (decay 0.99), episodes=500, seed=42
+============================================================
+
+Training progress (average steps to reach goal):
+  Episodes   1-100: avg steps = 4.07, avg reward = 1.00
+  Episodes 101-200: avg steps = 2.42, avg reward = 1.00
+  Episodes 201-300: avg steps = 2.12, avg reward = 1.00
+  Episodes 301-400: avg steps = 2.16, avg reward = 1.00
+  Episodes 401-500: avg steps = 2.12, avg reward = 1.00
+
+Final learned Q-table:
+State          UP     DOWN     LEFT    RIGHT
+(0, 0)     0.9000   0.7190   0.7966   0.8206
+(0, 1)     0.8678   0.7668   0.8131   1.0000
+(1, 0)     0.9775   0.4280   0.4254   0.3789
+(1, 1)     0.0000   0.0000   0.0000   0.0000  (goal, terminal)
+
+Optimal policy pi*(s) = argmax_a Q(s,a):
+  pi*(0, 0) = UP   (max Q = 0.9000)
+  pi*(0, 1) = RIGHT   (max Q = 1.0000)
+  pi*(1, 0) = UP   (max Q = 0.9775)
+
+Theoretical optimal Q* (value iteration):
+State          UP     DOWN     LEFT    RIGHT
+(0, 0)     0.9000   0.8100   0.8100   0.9000
+(0, 1)     0.9000   0.8100   0.9000   1.0000
+(1, 0)     1.0000   0.9000   0.8100   0.9000
+(1, 1)     0.0000   0.0000   0.0000   0.0000  (goal, terminal)
+
+Check of greedy action values against gamma^k (k = number of steps after the first one):
+  (0, 1): 1 step(s) to goal -> theory 1.0000, learned 1.0000, error 0.0000
+  (1, 0): 1 step(s) to goal -> theory 1.0000, learned 0.9775, error 0.0225
+  (0, 0): 2 step(s) to goal -> theory 0.9000, learned 0.9000, error 0.0000
+
+Saved learning curve to learning_curve.png
